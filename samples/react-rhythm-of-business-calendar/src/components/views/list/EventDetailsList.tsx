@@ -99,8 +99,8 @@ const EventDetailsList: FC<EventDetailsListProps> = ({ cccurrences }) => {
             DecisionBrief: event.getRefinerValuesForRefinerName('Decision Brief').map(rv => rv.title).join(', '),
             ReadAheadDueDate: event.readAheadDueDate ? event.readAheadDueDate.format('MM/DD/YYYY') : '-',
             EventDate: moment(event.start).format('MM/DD/YYYY HH:mm') + ' - ' + moment(event.end).format('MM/DD/YYYY HH:mm'),
-            IPCOPR: event.getRefinerValuesForRefinerName('IPC OPR').map(rv => rv.title).join(', '),
-            IPCAttendee: event.getRefinerValuesForRefinerName('IPC Attendee').map(rv => rv.title).join(', '),
+            PCOPR: event.getRefinerValuesForRefinerName('PC OPR').map(rv => rv.title).join(', '),
+            PCAttendee: event.getRefinerValuesForRefinerName('PC Attendee').map(rv => rv.title).join(', '),
             Description: event.description || '',
         }));
 
@@ -226,8 +226,8 @@ const EventDetailsList: FC<EventDetailsListProps> = ({ cccurrences }) => {
                             {showDecisionBrief && <th>Decision Brief</th>}
                             {showReadAheadDueDate && <th>Read Ahead Due Date</th>}
                             <th style={{ width: '280px' }}>Event Date</th>                                                         
-                            {showOPR && <th>IPC OPR</th>}
-                            {showAttendee && <th>IPC Attendee</th>}
+                            {showOPR && <th>PC OPR</th>}
+                            {showAttendee && <th>PC Attendee</th>}
                             <th>Description</th>                            
                         </tr>
                     </thead>
@@ -284,12 +284,12 @@ const EventDetailsList: FC<EventDetailsListProps> = ({ cccurrences }) => {
                                     {showReadAheadDueDate && <td>{event.readAheadDueDate ? event.readAheadDueDate.format('MM/DD/YYYY') : '-'}</td>}
                                     <td style={{ width: '280px' }}>{eventDateFormatted}</td> 
                                     {showOPR && <td>
-                                        {event.getRefinerValuesForRefinerName('IPC OPR').map(rv => (
+                                        {event.getRefinerValuesForRefinerName('PC OPR').map(rv => (
                                             <div key={rv.title}>{rv.title}</div>
                                         ))}
                                     </td>}
                                     {showAttendee && <td>
-                                        {event.getRefinerValuesForRefinerName('IPC Attendee').map(rv => (
+                                        {event.getRefinerValuesForRefinerName('PC Attendee').map(rv => (
                                             <div key={rv.title}>{rv.title}</div>
                                         ))}
                                     </td>}
